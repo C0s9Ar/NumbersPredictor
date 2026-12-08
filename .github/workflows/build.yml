@@ -52,7 +52,7 @@ jobs:
         run: conan install . --output-folder=build --build=missing
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake
+        run: cmake -S . -B build "-DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake"
 
       - name: Build
         run: cmake --build build --config Release
