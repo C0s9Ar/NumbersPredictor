@@ -10,7 +10,7 @@ jobs:
     name: Linux (GCC, system SFML)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install dependencies
         run: |
@@ -31,7 +31,7 @@ jobs:
     name: Windows (MSVC, SFML from GitHub)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Configure
         run: cmake -S . -B build
