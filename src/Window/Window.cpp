@@ -4,10 +4,16 @@
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
 
+// OS-specific helpers, see NativeWindow.cpp
+void MinimizeNativeWindow(sf::WindowHandle handle);
+void SetupNativeWindow(sf::WindowHandle handle);
+
 Window::Window(const WindowConfig& config) : window_(std::make_shared<sf::RenderWindow>(sf::VideoMode(config.WIDTH, config.HEIGHT), 
 											config.TITLE, config.CUSTOM_MENU ? sf::Style::None : sf::Style::Close)) {
 	window_->setFramerateLimit(60);
 	clear_color_ = config.CLEAR_COLOR;
+	if (config.CUSTOM_MENU)
+		SetupNativeWindow(window_->getSystemHandle());
 }
 
 bool Window::IsOpen() const {
@@ -88,8 +94,6 @@ void Window::Display() {
 }
 
 // SFML has no "minimize window" call, so it goes through the OS API (see NativeWindow.cpp).
-void MinimizeNativeWindow(sf::WindowHandle handle);
-
 void Window::Minimize() {
 	MinimizeNativeWindow(window_->getSystemHandle());
 }

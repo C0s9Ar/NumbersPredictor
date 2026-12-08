@@ -1,5 +1,9 @@
 [requires]
-sfml/2.6.2
+sfml/[>=2.5 <3]
+
+[options]
+sfml/*:audio=False
+sfml/*:network=False
 
 [generators]
 CMakeDeps
