@@ -2,7 +2,7 @@
 
 [![build](https://github.com/C0s9Ar/NumbersPredictor/actions/workflows/build.yml/badge.svg)](https://github.com/C0s9Ar/NumbersPredictor/actions/workflows/build.yml)
 
-![изображение](https://github.com/user-attachments/assets/6cf39218-8ce1-4ed3-813c-4ea4eb1c32e1)
+![Demo: drawing digits and recognizing them](docs/demo.gif)
 
 Handwritten digit recognition in C++ with a neural network written from scratch: no ML libraries, own matrix math, backpropagation and training loop. Draw a digit with the mouse and the app recognizes it.
 
