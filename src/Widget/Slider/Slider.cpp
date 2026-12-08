@@ -46,7 +46,7 @@ void Slider::DrawSelf() const {
 }
 
 void Slider::HandleEventsSelf(const sf::Event& event) {
-	sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(*parent_window_->GetRenderWindowPtr()));
+	sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(parent_window_->GetMousePos());
 
 	if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
 		if (knob_.getGlobalBounds().contains(mouse_pos)) {

@@ -23,7 +23,7 @@ void Button::SetOnClickHandler(std::function<void()> handler) {
 }
 
 void Button::HandleEventsSelf(const sf::Event& event) {
-    auto mouse_pos = sf::Mouse::getPosition(*parent_window_->GetRenderWindowPtr());
+    auto mouse_pos = parent_window_->GetMousePos();
     bool is_hovered = IsHovered(mouse_pos);
 
 

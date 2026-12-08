@@ -39,6 +39,16 @@ public:
 		prev_mouse_pos_ = pos;
 	}
 
+	// Mouse state taken from events. sf::Mouse::getPosition() and isButtonPressed()
+	// ask the X server on every call, which is slow on Linux.
+	inline sf::Vector2i GetMousePos() const {
+		return mouse_pos_;
+	}
+
+	inline bool IsLeftButtonDown() const {
+		return left_button_down_;
+	}
+
 	inline void AddDrawableWidget(std::shared_ptr<Widget> widget) {
 		drawable_widgets_.push_back(widget);
 	}
@@ -56,7 +66,12 @@ public:
 	inline int GetHeight() const { return window_->getSize().y; }
 
 private:
+	void DispatchEvent(const sf::Event& event);
+
 	std::shared_ptr<sf::RenderWindow> window_;
+
+	sf::Vector2i mouse_pos_ = {-1, -1};
+	bool left_button_down_ = false;
 
 	sf::Vector2i prev_mouse_pos_ = {-1, -1};
 

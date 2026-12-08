@@ -63,10 +63,10 @@ void Menu::DraggingEvent(const sf::Event& event) {
 
 
     if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
-        sf::Vector2i mouse_pos = sf::Mouse::getPosition(*window_ptr);
+        sf::Vector2i mouse_pos = parent_window_->GetMousePos();
         if (menu_body_.getGlobalBounds().contains(static_cast<sf::Vector2f>(mouse_pos)) && mouse_pos.x < size_.x - button_width_ * button_amount_) {
             dragging = true;
-            initial_mouse_offset = sf::Mouse::getPosition() - window_ptr->getPosition();
+            initial_mouse_offset = mouse_pos; // the window has no frame, so this is the offset from its corner
         }
     }
 

@@ -42,21 +42,26 @@ void Canvas::HandleEventsSelf(const sf::Event& event) {
 	auto window_ptr = parent_window_->GetRenderWindowPtr();
 	if (!window_ptr) return;
 
-	sf::Vector2i mouse_window_pos = sf::Mouse::getPosition(*window_ptr);
+	if (event.type != sf::Event::MouseMoved && event.type != sf::Event::MouseButtonPressed &&
+		event.type != sf::Event::MouseButtonReleased && event.type != sf::Event::MouseLeft &&
+		event.type != sf::Event::LostFocus)
+		return;
+
+	sf::Vector2i mouse_window_pos = parent_window_->GetMousePos();
 
 	sf::Vector2f mouse_canvas_pos = static_cast<sf::Vector2f>(mouse_window_pos) - pos_;
 
 	bool mouse_in_canvas = mouse_canvas_pos.x >= 0 && mouse_canvas_pos.x < width_ * pixel_size_ &&
 		mouse_canvas_pos.y >= 0 && mouse_canvas_pos.y < height_ * pixel_size_;
 
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Left) && mouse_in_canvas) {
-		sf::Vector2i local_pos = static_cast<sf::Vector2i>(mouse_canvas_pos + pos_);
+	if (parent_window_->IsLeftButtonDown() && mouse_in_canvas) {
+		sf::Vector2i local_pos = mouse_window_pos;
 
 		sf::Vector2i prev_pos = parent_window_->GetPerviousMousePos();
+		if (prev_pos.x < 0 || prev_pos.y < 0)
+			prev_pos = local_pos; // a click without moving still puts a dot
 
-		if (prev_pos.x >= 0 && prev_pos.y >= 0) {
-			DrawAt(local_pos, prev_pos, pen_thickness_);
-		}
+		DrawAt(local_pos, prev_pos, pen_thickness_);
 
 		parent_window_->SetPerviousMousePos(local_pos);
 	}
