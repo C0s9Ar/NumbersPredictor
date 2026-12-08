@@ -31,7 +31,7 @@ public:
 	inline const sf::Vector2f& GetWidgetSize() const {
 		return size_;
 	}
-	inline const sf::Vector2f& GetWidgetPos() const {
+	inline sf::Vector2f GetWidgetPos() const {
 		return { pos_.x, pos_.y - start_pos_y };
 	}
 

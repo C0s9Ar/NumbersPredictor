@@ -3,7 +3,6 @@
 #include "Window.h"
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
-#include <windows.h>
 
 Window::Window(const WindowConfig& config) : window_(std::make_shared<sf::RenderWindow>(sf::VideoMode(config.WIDTH, config.HEIGHT), 
 											config.TITLE, config.CUSTOM_MENU ? sf::Style::None : sf::Style::Close)) {
@@ -49,7 +48,9 @@ void Window::Display() {
 	window_->display();
 }
 
-void Window::Minimize() { // WIN32 API :(
-	auto hwnd = window_->getSystemHandle();
-	ShowWindow(hwnd, SW_MINIMIZE);
+// SFML has no "minimize window" call, so it goes through the OS API (see NativeWindow.cpp).
+void MinimizeNativeWindow(sf::WindowHandle handle);
+
+void Window::Minimize() {
+	MinimizeNativeWindow(window_->getSystemHandle());
 }

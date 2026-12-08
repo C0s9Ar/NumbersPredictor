@@ -72,7 +72,7 @@ std::vector<double> StretchBinaryImage(const std::vector<double>& input_image, i
 int NumbersClassifier::Classify(const std::vector<double>& image) {
 	auto stretched = StretchBinaryImage(image);
 	std::vector<int> frequency(10, 0);
-	for (auto net : nets_) {
+	for (auto& net : nets_) {
 		int predicted = net.PredictNumber(stretched);
 		frequency[predicted]++;
 	}

@@ -1,4 +1,5 @@
 #include "Matrix.h"
+#include <cmath>
 #include <stdexcept>
 #include <omp.h>
 #include <thread>

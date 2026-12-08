@@ -1,4 +1,5 @@
 #include "ActivateFunction.h"
+#include <cmath>
 #include <stdexcept>
 
 ActivateFunction::ActivateFunction(Function function) : act_func_(function) {}

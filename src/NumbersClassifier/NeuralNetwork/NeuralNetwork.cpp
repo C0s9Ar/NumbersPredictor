@@ -2,6 +2,7 @@
 #include "NeuralNetwork.h"
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <ctime>
 #include <fstream>
 #include <iostream>
@@ -180,7 +181,7 @@ void NeuralNetwork::LoadWeights(const std::string& filename) {
     std::istringstream act_fn_stream(line);
     int act_fn_number = 0;
     act_fn_stream >> act_fn_number;
-    act_func_ = ActivateFunction::ActivateFunction((Function)act_fn_number);
+    act_func_ = ActivateFunction((Function)act_fn_number);
 
     in_file.close();
 }
