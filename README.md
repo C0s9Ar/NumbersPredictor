@@ -32,45 +32,30 @@ The app runs all six models and takes a majority vote.
 
 ## Build
 
-Needs a C++20 compiler, CMake 3.20+ and SFML 2.5 or newer from the 2.x line (SFML 3 changed its API).
-
-### Linux
-
-Install the dependencies.
-
-Fedora:
-
-```bash
-sudo dnf install gcc-c++ cmake git SFML-devel libX11-devel
-```
-
-Ubuntu / Debian:
-
-```bash
-sudo apt install g++ cmake git libsfml-dev libx11-dev
-```
-
-If your distro already ships SFML 3 as the main package, install its SFML 2 package (`SFML2-devel` on Fedora) or use Conan (below).
-
-Build and run:
+Needs a C++20 compiler, CMake 3.20+ and Git. The app uses SFML 2 (SFML 3 changed its API): if SFML 2.5+ is installed in the system, CMake takes it from there, otherwise it downloads SFML 2.6.2 from GitHub and builds it together with the app.
 
 ```bash
 git clone https://github.com/C0s9Ar/NumbersPredictor.git
 cd NumbersPredictor
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-cd build && ./NumbersPredictor
-```
-
-### Windows (or any OS) with Conan 2
-
-```bash
-conan install . --output-folder=build --build=missing
-cmake -S . -B build "-DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
-The `res` folder (models and dataset) is copied next to the executable after the build, so run the app from that folder (`build` on Linux, `build/Release` with Visual Studio).
+The `res` folder (models, dataset, font, images) is copied next to the executable, so run the app from there:
+
+- Linux: `cd build && ./NumbersPredictor`
+- Windows (Visual Studio): `cd build\Release` and run `NumbersPredictor.exe`
+
+### Linux
+
+The quickest way is SFML from the package manager:
+
+```bash
+sudo dnf install gcc-c++ cmake git SFML-devel libX11-devel   # Fedora
+sudo apt install g++ cmake git libsfml-dev libx11-dev        # Ubuntu / Debian
+```
+
+Without it, CMake builds SFML from source, which needs SFML's own dependencies (X11, Xrandr, Xcursor, OpenGL, udev and FreeType dev packages). To always build SFML from GitHub, add `-DUSE_SYSTEM_SFML=OFF`.
 
 ## Project structure
 
