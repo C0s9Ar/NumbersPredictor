@@ -4,9 +4,7 @@ project(NumbersPredictor)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(${CMAKE_BINARY_DIR}/conan_toolchain.cmake)
-
-find_package(SFML COMPONENTS window graphics system REQUIRED)
+find_package(SFML 2.5 COMPONENTS window graphics system REQUIRED)
 find_package(OpenMP)
 
 file(GLOB_RECURSE SOURCES 
@@ -57,4 +55,3 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/src/Window
 )
 
-set(SFML_STATIC_LIBRARIES FALSE)

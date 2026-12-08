@@ -1,5 +1,7 @@
 #include "Slider.h"
 
+#include <algorithm>
+
 Slider::Slider(const SliderConfig& config, std::shared_ptr<Window> window) : Widget(config, window) {
 	SetConfig(config);
 }

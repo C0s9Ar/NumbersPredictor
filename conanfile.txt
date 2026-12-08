@@ -2,4 +2,5 @@
 sfml/2.6.2
 
 [generators]
+CMakeDeps
 CMakeToolchain

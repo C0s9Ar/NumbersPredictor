@@ -30,21 +30,45 @@ The app runs all six models and takes a majority vote.
 
 ## Build
 
-Requirements: C++20 compiler (GCC, Clang or MSVC), CMake 3.20+, Conan 2.
+Needs a C++20 compiler, CMake 3.20+ and SFML 2.5 or newer from the 2.x line (SFML 3 changed its API).
+
+### Linux
+
+Install the dependencies.
+
+Fedora:
+
+```bash
+sudo dnf install gcc-c++ cmake git SFML-devel libX11-devel
+```
+
+Ubuntu / Debian:
+
+```bash
+sudo apt install g++ cmake git libsfml-dev libx11-dev
+```
+
+If your distro already ships SFML 3 as the main package, install its SFML 2 package (`SFML2-devel` on Fedora) or use Conan (below).
+
+Build and run:
 
 ```bash
 git clone https://github.com/C0s9Ar/NumbersPredictor.git
 cd NumbersPredictor
-conan install . --output-folder=build --build=missing
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-```
-
-The `res` folder (models, dataset, fonts, images) is copied next to the executable after the build. Run it from that folder:
-
-```bash
+cmake --build build -j
 cd build && ./NumbersPredictor
 ```
+
+### Windows (or any OS) with Conan 2
+
+```bash
+conan install . --output-folder=build --build=missing
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+The `res` folder (models and dataset) is copied next to the executable after the build, so run the app from that folder (`build` on Linux, `build/Release` with Visual Studio).
 
 ## Project structure
 
